@@ -4,214 +4,1468 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#1e3a2e">
-<title>PaddyGuard | My field</title>
+<meta name="theme-color" content="#0E3B2B">
+<title>PaddyGuard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&display=swap">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="farm.utilities.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Tamil:wght@400;700&family=Noto+Sans+Sinhala:wght@400;700&display=swap">
+<link rel="stylesheet" href="paddyguard.css">
 </head>
 <body>
-<div class="shell">
 
-  <!-- Sidebar -->
-  <aside class="side" aria-label="Main">
-    <a class="brand" href="#top">
-      <span class="brand-mark" aria-hidden="true">🌱</span>
-      <span><strong>PaddyGuard</strong><small>Field intelligence</small></span>
-    </a>
+<!-- ══════════════════════════════════════════
+     SCREEN: ONBOARDING  (shown first)
+══════════════════════════════════════════ -->
+<div id="pg-onboarding" class="pg-screen">
 
-    <!-- Active field — filled by app.js after /api/farm -->
-    <div class="side-label" id="sideFieldLabel" hidden>Active field</div>
-    <div class="active-field" id="sideActiveField" hidden>
-      <span class="chip" aria-hidden="true">🍃</span>
-      <span><strong id="activeName"></strong><small id="activeMeta"></small></span>
-    </div>
-
-    <div class="side-label">Workspace</div>
-    <nav class="nav">
-      <a href="#today">Today</a>
-      <a href="#my-field" aria-current="page">My field</a>
-      <a href="#conversation">Advisory <span class="live">Live</span></a>
-    </nav>
-
-    <div class="side-foot">
-      <!-- Season card — filled by app.js -->
-      <div class="season-card" id="sideSeasonCard" hidden>
-        <span class="chip sun" aria-hidden="true">☀️</span>
-        <span><strong id="sideSeasonName"></strong><small id="sideCropDay"></small></span>
+  <!-- Left emerald panel (decorative) -->
+  <aside class="ob-panel" aria-hidden="true">
+    <span class="grain g1"></span>
+    <span class="grain g2"></span>
+    <span class="grain g3"></span>
+    <div class="ob-logo-row">
+      <div class="logo-box">
+        <svg width="56" height="56" viewBox="0 0 56 56" fill="none"><rect width="56" height="56" rx="15" fill="#0E3B2B"/><line x1="18" y1="42" x2="38" y2="14" stroke="#F5DEA3" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="21" cy="37" rx="5" ry="2.5" fill="#F5DEA3" transform="rotate(-40 21 37)"/><ellipse cx="24" cy="31" rx="5" ry="2.5" fill="#F5DEA3" transform="rotate(-40 24 31)"/><ellipse cx="27" cy="25" rx="5" ry="2.5" fill="#F5DEA3" transform="rotate(-40 27 25)"/><ellipse cx="30" cy="19" rx="5" ry="2.5" fill="#F5DEA3" transform="rotate(-40 30 19)"/><ellipse cx="29" cy="37" rx="5" ry="2.5" fill="#8FD3A8" transform="rotate(40 29 37)"/><ellipse cx="32" cy="31" rx="5" ry="2.5" fill="#8FD3A8" transform="rotate(40 32 31)"/><ellipse cx="35" cy="25" rx="5" ry="2.5" fill="#8FD3A8" transform="rotate(40 35 25)"/><ellipse cx="38" cy="19" rx="5" ry="2.5" fill="#8FD3A8" transform="rotate(40 38 19)"/></svg>
       </div>
-      <p class="grounded">Advice grounded in your field data</p>
+      <span class="ob-wordmark">PaddyGuard</span>
     </div>
+    <h1 class="ob-headline" id="ob-headline">Know when to spray, drain and wait.</h1>
+    <ul class="ob-benefits" id="ob-benefits">
+      <li><span class="bdot" style="background:#FFD166"></span><span id="ob-b1">Live rain and wind for your own field</span></li>
+      <li><span class="bdot" style="background:#8FD3A8"></span><span id="ob-b2">Advice in Sinhala, Tamil and English</span></li>
+      <li><span class="bdot" style="background:#F5DEA3"></span><span id="ob-b3">Speak or send a photo of a leaf</span></li>
+    </ul>
   </aside>
 
-  <div class="stage" id="top">
-    <!-- Top bar -->
-    <header class="topbar">
-      <nav class="crumbs" aria-label="Breadcrumb">Workspace <span>›</span> <strong>My field</strong></nav>
-      <div class="top-right">
-        <span class="sync" id="syncStatus"><i></i>Loading…</span>
-        <label class="lang">
-          <span class="sr">Language</span>
-          <select id="lang">
-            <option value="en-LK">English</option>
-            <option value="ta-LK">தமிழ்</option>
-            <option value="si-LK">සිංහල</option>
-          </select>
-        </label>
+  <!-- Right: form panel -->
+  <main class="ob-main">
+    <div class="ob-card" role="main">
+
+      <!-- Progress -->
+      <div class="ob-progress">
+        <div class="prog-track" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
+          <div class="prog-fill" style="width:50%"></div>
+        </div>
+        <span class="ob-step" id="ob-step">Step 1 of 2</span>
       </div>
-    </header>
 
-    <main>
-      <section class="intro" id="today">
-        <p class="date" id="todayDate"></p>
-        <h1>My paddy field</h1>
-        <p class="lede">Confirm your field, ask a question, and get a plan for the next 12 hours.</p>
-      </section>
+      <!-- Language select -->
+      <h2 class="ob-sec-title" id="ob-lang-title">Select your language / භාෂාව / மொழி</h2>
+      <div class="lang-pills" role="group" id="ob-lang-group" aria-label="Language">
+        <button class="lpill" data-lv="si-LK" onclick="PG.setLang('si-LK')">සිංහල</button>
+        <button class="lpill" data-lv="ta-LK" onclick="PG.setLang('ta-LK')">தமிழ்</button>
+        <button class="lpill active" data-lv="en-LK" onclick="PG.setLang('en-LK')">English</button>
+      </div>
 
-      <div class="grid">
-        <!-- LEFT COLUMN -->
-        <div class="col-main">
+      <!-- Field area select -->
+      <h2 class="ob-sec-title" id="ob-field-title" style="margin-top:28px">Select your paddy field district</h2>
+      <div class="area-select-wrap">
+        <label class="sr-only" for="ob-area-sel" id="ob-area-label">Field district</label>
+        <div class="select-wrapper">
+          <select id="ob-area-sel" class="styled-select" aria-required="true">
+            <option value="" id="ob-area-placeholder">— Choose your district —</option>
+            <!-- filled by JS from /api/farm areas[] -->
+          </select>
+          <svg class="select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
 
-          <!-- Field brief — hidden until a field is confirmed -->
-          <div class="hero-row" id="heroRow" hidden>
-            <article class="brief" aria-labelledby="briefTitle">
-              <p class="tag"><i></i>Field brief</p>
-              <p class="where" id="briefWhere"></p>
-              <h2 id="briefTitle">Your field is confirmed.</h2>
-              <p class="brief-text" id="briefText">Ask a question below to get advice tailored to your field, weather, and crop stage.</p>
-              <dl class="facts">
-                <div id="briefStageFact" hidden><dt>Crop stage</dt><dd id="briefStage"></dd></div>
-                <div id="briefSeasonFact" hidden><dt>Season</dt><dd id="briefSeason"></dd></div>
-                <div id="briefDayFact" hidden><dt>Crop day</dt><dd id="briefDay"></dd></div>
-              </dl>
-              <div class="brief-foot">
-                <div class="bar" id="briefBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" hidden>
-                  <b id="briefBarFill"></b>
-                </div>
-                <span class="pct" id="briefPct" hidden></span>
-                <a class="btn lime" href="#conversation">Ask about this field</a>
-              </div>
-            </article>
+      <!-- Error / status -->
+      <p class="ob-status" id="ob-status" role="alert" aria-live="assertive"></p>
 
-            <article class="weather" aria-labelledby="wxTitle">
-              <p class="eyebrow">Weather window</p>
-              <div class="wx-head"><h3 id="wxTitle">—</h3><span class="temp" id="wxTemp"></span></div>
-              <p class="wx-loc" id="wxLoc"></p>
-              <p class="wx-hint" id="wxHint" style="color:var(--mute);font-size:.88rem;margin:0 0 16px">Select a field and ask a question to see the live weather window.</p>
-              <ul class="wx-list" id="wxList" hidden></ul>
-              <a class="best" href="#conversation" id="wxBest" hidden>
-                <strong>Check the weather for your field</strong>
-                <small>Ask a spray or planting question to see the live 12-hour window.</small>
-              </a>
-            </article>
+      <!-- CTA -->
+      <button class="btn-primary btn-block" id="ob-confirm-btn" onclick="PG.confirmField()">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        <span id="ob-confirm-label">Confirm my paddy field</span>
+      </button>
+
+      <p class="ob-note">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span id="ob-note-text">Used only for local rain and weather forecasts.</span>
+      </p>
+    </div>
+  </main>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     SCREEN: CHAT
+══════════════════════════════════════════ -->
+<div id="pg-chat" class="pg-screen" hidden>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="logo-box logo-sm">
+        <svg width="40" height="40" viewBox="0 0 56 56" fill="none"><rect width="56" height="56" rx="15" fill="rgba(255,255,255,0.14)"/><line x1="18" y1="42" x2="38" y2="14" stroke="#F5DEA3" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="21" cy="37" rx="5" ry="2.5" fill="#F5DEA3" transform="rotate(-40 21 37)"/><ellipse cx="24" cy="31" rx="5" ry="2.5" fill="#F5DEA3" transform="rotate(-40 24 31)"/><ellipse cx="27" cy="25" rx="5" ry="2.5" fill="#F5DEA3" transform="rotate(-40 27 25)"/><ellipse cx="30" cy="19" rx="5" ry="2.5" fill="#F5DEA3" transform="rotate(-40 30 19)"/><ellipse cx="29" cy="37" rx="5" ry="2.5" fill="#8FD3A8" transform="rotate(40 29 37)"/><ellipse cx="32" cy="31" rx="5" ry="2.5" fill="#8FD3A8" transform="rotate(40 32 31)"/><ellipse cx="35" cy="25" rx="5" ry="2.5" fill="#8FD3A8" transform="rotate(40 35 25)"/><ellipse cx="38" cy="19" rx="5" ry="2.5" fill="#8FD3A8" transform="rotate(40 38 19)"/></svg>
+      </div>
+      <span class="topbar-wordmark">PaddyGuard</span>
+    </div>
+
+    <div class="topbar-right">
+      <!-- Language switcher: highlights active language, switches UI lang -->
+      <div class="lang-seg" role="group" id="chat-lang-group" aria-label="Language">
+        <button class="lseg" data-lv="si-LK" onclick="PG.setLang('si-LK')">රි&thinsp;සිං</button>
+        <button class="lseg" data-lv="ta-LK" onclick="PG.setLang('ta-LK')">த</button>
+        <button class="lseg active" data-lv="en-LK" onclick="PG.setLang('en-LK')">EN</button>
+      </div>
+      <!-- New season button -->
+      <button class="btn-new-season" id="new-season-btn" onclick="PG.openNewSeason()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        <span id="new-season-label">New season</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- BODY ROW: sidebar + chat main -->
+  <div class="chat-body">
+
+    <!-- ── LEFT SIDEBAR (live farm profile) ── -->
+    <aside class="farm-sidebar" aria-label="Farm profile">
+
+      <div class="sidebar-hdr">
+        <div class="sidebar-accent"></div>
+        <div>
+          <h2 class="sidebar-title" id="sidebar-title">My farm profile</h2>
+          <p class="sidebar-sub" id="sidebar-sub">Updated as you chat. Edit if needed.</p>
+        </div>
+      </div>
+
+      <!-- Live weather strip (populated from last turn's weather) -->
+      <div class="wx-strip" id="wx-strip">
+        <div class="wx-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFD166" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </div>
+        <div class="wx-info">
+          <span class="wx-cond" id="wx-cond">Weather loading…</span>
+          <span class="wx-loc" id="wx-loc">Ask a question to load</span>
+        </div>
+        <div class="live-dot" id="live-dot" hidden></div>
+      </div>
+
+      <!-- Profile fields — dynamic from /api/farm profile -->
+      <div class="profile-scroll" id="profile-scroll">
+
+        <div class="pfield" id="pf-location">
+          <label class="pfield-label" id="pfl-location">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+            Field location
+          </label>
+          <div class="pfield-row">
+            <span class="pval verified" id="pv-location">—</span>
+            <button class="edit-btn" aria-label="Change field" onclick="PG.goOnboarding()">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            </button>
           </div>
-
-          <!-- No-field placeholder shown until confirmed -->
-          <div class="panel" id="noFieldHint">
-            <p class="eyebrow">Getting started</p>
-            <h2>Select your field below</h2>
-            <p style="color:var(--mute)">Choose your field area and confirm it. PaddyGuard will then give you live weather, crop-stage advice, and a 12-hour spray window.</p>
-          </div>
-
-          <!-- Field setup -->
-          <section class="panel" id="my-field" aria-labelledby="fieldTitle">
-            <p class="eyebrow">Field setup</p>
-            <h2 id="fieldTitle">Confirm your field</h2>
-            <form id="field" class="setup">
-              <div class="f">
-                <label for="fieldPlace">Are you at the paddy field now?</label>
-                <select id="fieldPlace" required>
-                  <option value="">Choose</option>
-                  <option value="here">At my field</option>
-                  <option value="away">In another area</option>
-                </select>
-              </div>
-              <div class="f">
-                <label for="area">Where is your field?</label>
-                <select id="area" required></select>
-              </div>
-              <button type="submit" class="btn dark">Confirm field</button>
-            </form>
-            <div id="farmBar" class="farmbar"></div>
-          </section>
-
-          <!-- Conversation -->
-          <section class="panel" id="conversation" aria-labelledby="convTitle">
-            <p class="eyebrow">Field assistant</p>
-            <h2 id="convTitle">Field conversation</h2>
-            <p class="sub">Ask in your own words. PaddyGuard will consider your field, weather, and crop stage.</p>
-
-            <div id="history" class="history" aria-live="polite"></div>
-
-            <form id="chat" class="composer">
-              <label class="sr" for="message">Ask about field conditions</label>
-              <textarea id="message" maxlength="2000" rows="3" placeholder="My field is rainfed. Can I spray tomorrow morning?"></textarea>
-
-              <div id="attachment" class="attach" hidden>
-                <img id="preview" alt="Selected crop photo" width="160">
-                <button type="button" id="remove" class="btn ghost">Remove photo</button>
-              </div>
-
-              <div class="opts">
-                <div class="f">
-                  <label for="window">Check the next 12 hours starting</label>
-                  <select id="window">
-                    <option value="tomorrow">Tomorrow at 6 am</option>
-                    <option value="now">This hour</option>
-                  </select>
-                </div>
-                <div class="f">
-                  <label for="photo">Attach a leaf or pest photo</label>
-                  <input type="file" accept="image/*" id="photo">
-                </div>
-              </div>
-
-              <p class="hint">Dictation may send audio to a cloud speech service. Review the transcript before sending. Attached photos are sent for analysis when you press Send.</p>
-
-              <div class="composer-foot">
-                <label class="switch">
-                  <input id="voiceChat" type="checkbox">
-                  <i aria-hidden="true"></i>
-                  <span id="voiceLabel">Voice conversation · read replies aloud</span>
-                </label>
-                <div class="row">
-                  <button type="button" id="dictate" class="btn ghost">🎙 Speak your question</button>
-                  <button type="button" hidden id="stopVoice" class="btn ghost">Stop playback</button>
-                  <button type="submit" id="send" class="btn dark" disabled>Send</button>
-                </div>
-              </div>
-            </form>
-            <p role="status" id="status" class="status"></p>
-          </section>
         </div>
 
-        <!-- RIGHT COLUMN -->
-        <aside class="col-side">
-          <!-- Crop stage — updated from API profile -->
-          <section class="panel" aria-labelledby="stageTitle" id="stagePanel">
-            <p class="eyebrow">Crop stage</p>
-            <h3 id="stageTitle">Growth context</h3>
-            <ol class="stages" id="stageList">
-              <li>Seedling</li>
-              <li>Vegetative</li>
-              <li>Flowering</li>
-              <li>Harvest</li>
-            </ol>
-            <p class="stage-note" id="stageNote" hidden></p>
-          </section>
+        <div class="pfield" id="pf-season">
+          <label class="pfield-label" id="pfl-season">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Season
+          </label>
+          <div class="pfield-row">
+            <span class="pval" id="pv-season">—</span>
+            <button class="edit-btn" aria-label="Edit season" onclick="PG.toggleFieldEdit('season')">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            </button>
+          </div>
+          <div class="pfield-edit" id="pe-season" hidden>
+            <select id="pi-season" class="pinput">
+              <option value="Maha">Maha (Sep–Mar)</option>
+              <option value="Yala">Yala (Apr–Aug)</option>
+            </select>
+            <button type="button" class="psave-btn" onclick="PG.saveFieldEdit('season')">Save</button>
+          </div>
+        </div>
 
-          <!-- Decision record — filled from last turn's trace -->
-          <section class="panel" id="decisions" aria-labelledby="decTitle">
-            <p class="eyebrow">Decision record</p>
-            <h3 id="decTitle">Recent field calls</h3>
-            <ol id="trace" class="trace"></ol>
-          </section>
-        </aside>
+        <div class="pfield" id="pf-variety">
+          <label class="pfield-label" id="pfl-variety">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2a9 9 0 0 0-9 9c0 4.17 2.84 7.67 6.69 8.69L12 22l2.31-2.31C18.16 18.67 21 15.17 21 11a9 9 0 0 0-9-9z"/></svg>
+            Paddy variety
+          </label>
+          <div class="pfield-row">
+            <span class="pval pval-hint" id="pv-variety">Mention in chat to set</span>
+            <button class="edit-btn" aria-label="Edit paddy variety" onclick="PG.toggleFieldEdit('variety')">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            </button>
+          </div>
+          <div class="pfield-edit" id="pe-variety" hidden>
+            <select id="pi-variety" class="pinput">
+              <option value="3">3 month</option>
+              <option value="3.5">3.5 month</option>
+              <option value="4">4 month</option>
+              <option value="2.5">2.5 month</option>
+            </select>
+            <button type="button" class="psave-btn" onclick="PG.saveFieldEdit('variety')">Save</button>
+          </div>
+        </div>
+
+        <div class="pfield" id="pf-cropday">
+          <label class="pfield-label" id="pfl-cropday">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Planting date / age
+          </label>
+          <div class="pfield-row">
+            <span class="pval pval-hint" id="pv-cropday">Mention in chat to set</span>
+            <button class="edit-btn" aria-label="Edit crop day" onclick="PG.toggleFieldEdit('cropday')">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            </button>
+          </div>
+          <div class="pfield-edit" id="pe-cropday" hidden>
+            <input type="number" id="pi-cropday" class="pinput" min="1" max="150" placeholder="Day (e.g. 40)">
+            <button type="button" class="psave-btn" onclick="PG.saveFieldEdit('cropday')">Save</button>
+          </div>
+          <div class="crop-bar" id="crop-bar" hidden>
+            <div class="crop-bar-fill" id="crop-bar-fill"></div>
+          </div>
+        </div>
+
+        <div class="pfield" id="pf-water">
+          <label class="pfield-label" id="pfl-water">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            Water source
+          </label>
+          <div class="pfield-row">
+            <span class="pval pval-hint" id="pv-water">Mention in chat to set</span>
+            <button class="edit-btn" aria-label="Edit water source" onclick="PG.toggleFieldEdit('water')">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            </button>
+          </div>
+          <div class="pfield-edit" id="pe-water" hidden>
+            <select id="pi-water" class="pinput">
+              <option value="irrigated">Irrigated</option>
+              <option value="rainfed">Rainfed</option>
+            </select>
+            <button type="button" class="psave-btn" onclick="PG.saveFieldEdit('water')">Save</button>
+          </div>
+        </div>
+
+        <div class="pfield" id="pf-lastfert">
+          <label class="pfield-label" id="pfl-lastfert">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Last fertilizer
+          </label>
+          <div class="pfield-row">
+            <span class="pval pval-hint" id="pv-lastfert">Mention in chat to set</span>
+            <button class="edit-btn" aria-label="Edit last fertilizer" onclick="PG.toggleFieldEdit('lastfert')">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            </button>
+          </div>
+          <div class="pfield-edit" id="pe-lastfert" hidden>
+            <input type="text" id="pi-lastfert" class="pinput" placeholder="e.g. 14 days ago, urea">
+            <button type="button" class="psave-btn" onclick="PG.saveFieldEdit('lastfert')">Save</button>
+          </div>
+        </div>
+
+      </div><!-- /profile-scroll -->
+
+      <!-- New season modal trigger (at bottom of sidebar) -->
+      <div class="sidebar-footer" id="sidebar-footer">
+        <div id="farmBar"></div>
       </div>
-    </main>
+
+    </aside><!-- /farm-sidebar -->
+
+
+    <!-- ── MAIN CHAT ── -->
+    <main class="chat-main" id="chat-main">
+
+      <!-- Context chip row (dynamic) -->
+      <div class="chip-row" id="chip-row" aria-label="Field context" role="list">
+        <!-- filled by renderChips() -->
+      </div>
+
+      <!-- Chat history -->
+      <div class="chat-msgs" id="chat-msgs" aria-live="polite" aria-label="Conversation"></div>
+
+      <!-- Review hint (shown after voice dictation) -->
+      <div class="review-pill" id="review-pill" hidden role="status" aria-live="polite">
+        <span class="rdot"></span>
+        <span id="review-pill-text">Review before sending</span>
+      </div>
+
+      <!-- Composer -->
+      <form class="composer" id="chat-form" aria-label="Send a question" onsubmit="PG.sendChat(event)">
+
+        <!-- Photo preview -->
+        <div class="photo-preview" id="photo-preview" hidden>
+          <img id="photo-img" alt="Attached photo" width="80" height="80">
+          <button type="button" class="photo-remove" id="photo-remove" onclick="PG.clearPhoto()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <!-- Window selector + auto-speak toggle -->
+        <div class="composer-opts">
+          <label class="opt-label" for="window-sel" id="window-label">Check next 12 h from</label>
+          <select id="window-sel" class="opt-select">
+            <option value="now" id="window-now">This hour</option>
+            <option value="tomorrow" id="window-tomorrow">Tomorrow at 6 am</option>
+          </select>
+          <label class="voice-toggle" for="voice-chat">
+            <input type="checkbox" id="voice-chat">
+            <span id="voice-chat-label">Read replies aloud</span>
+          </label>
+        </div>
+
+        <!-- Input row -->
+        <div class="composer-row">
+          <label class="sr-only" for="chat-input" id="chat-input-label">Ask about field conditions</label>
+
+          <!-- Camera / photo attach -->
+          <label class="composer-btn cam-btn" for="photo-file" title="Attach a leaf or pest photo">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <input type="file" id="photo-file" accept="image/*" class="sr-only" onchange="PG.attachPhoto(this)">
+          </label>
+
+          <textarea id="chat-input" class="chat-input" rows="1"
+            placeholder="Ask about spray, drain or fertilizer…"
+            maxlength="2000"
+            oninput="PG.onInputChange()"
+            onkeydown="PG.onInputKeydown(event)"></textarea>
+
+          <!-- Mic / dictate -->
+          <button type="button" class="composer-btn mic-btn" id="mic-btn" aria-label="Speak your question" onclick="PG.dictate()">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" id="mic-icon"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          </button>
+
+          <!-- Send -->
+          <button type="submit" class="composer-btn send-btn" id="send-btn" disabled aria-label="Send">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
+
+        <!-- Hint (voice / photo disclaimer) -->
+        <p class="composer-hint" id="composer-hint">Dictation may send audio to a cloud speech service. Review before sending.</p>
+
+        <!-- Status line -->
+        <p class="chat-status" id="chat-status" role="status" aria-live="polite"></p>
+      </form>
+
+    </main><!-- /chat-main -->
+  </div><!-- /chat-body -->
+</div><!-- /pg-chat -->
+
+
+<!-- ══════════════════════════════════════════
+     NEW SEASON MODAL
+══════════════════════════════════════════ -->
+<div id="season-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="season-modal-title">
+  <div class="modal-card">
+    <h3 class="modal-title" id="season-modal-title">Start a new season?</h3>
+    <p class="modal-body" id="season-modal-body">This clears the current crop details and keeps your field area.</p>
+    <div class="modal-radios">
+      <label class="modal-radio-label">
+        <input type="radio" name="season-pick" value="Yala"> Yala
+      </label>
+      <label class="modal-radio-label">
+        <input type="radio" name="season-pick" value="Maha"> Maha
+      </label>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-primary" id="season-start-btn" disabled onclick="PG.confirmSeason()">
+        <span id="season-start-label">Start</span>
+      </button>
+      <button class="btn-outline" onclick="PG.closeModal()">
+        <span id="season-cancel-label">Cancel</span>
+      </button>
+    </div>
   </div>
 </div>
-<script type="module" src="app.js"></script>
+
+
+<!-- Scripts: media helpers + farm bundle + main app module -->
+<script type="module">
+import { compressPhoto, recordSpeech } from './media.js';
+import { renderFarm } from './farm.bundle.js';
+
+/* ══════════════════════════════════════════════════════
+   MULTILINGUAL COPY
+   All UI strings in EN / TA / SI
+════════════════════════════════════════════════════════*/
+const COPY = {
+  'en-LK': {
+    // Onboarding
+    obHeadline: 'Know when to spray, drain and wait.',
+    obB1: 'Live rain and wind for your own field',
+    obB2: 'Advice in Sinhala, Tamil and English',
+    obB3: 'Speak or send a photo of a leaf',
+    obStep: 'Step 1 of 2',
+    obLangTitle: 'Select your language / භාෂාව / மொழி',
+    obFieldTitle: 'Select your paddy field district',
+    obAreaPlaceholder: '— Choose your district —',
+    obConfirmLabel: 'Confirm my paddy field',
+    obNote: 'Used only for local rain and weather forecasts.',
+    obStatus_loading: 'Loading areas…',
+    obStatus_error: 'Could not load areas. Try refreshing.',
+    obStatus_pick: 'Please select your district first.',
+    obStatus_saving: 'Saving…',
+    // Top bar
+    newSeasonLabel: 'New season',
+    // Sidebar
+    sidebarTitle: 'My farm profile',
+    sidebarSub: 'Updated as you chat. Edit if needed.',
+    pflLocation: 'Field location',
+    pflSeason: 'Season',
+    pflVariety: 'Paddy variety',
+    pflCropday: 'Planting date / age',
+    pflWater: 'Water source',
+    pflLastfert: 'Last fertilizer',
+    pvalHint: 'Mention in chat to set',
+    wxLoading: 'Weather loading…',
+    wxAsk: 'Ask a question to load',
+    // Chips
+    chipSeason: (s) => s,
+    chipDay: (d) => `Day ${d}`,
+    // Composer
+    inputPlaceholder: 'Ask about spray, drain or fertilizer…',
+    windowLabel: 'Check next 12 h from',
+    windowNow: 'This hour',
+    windowTomorrow: 'Tomorrow at 6 am',
+    voiceChatLabel: 'Read replies aloud',
+    sendLabel: 'Send',
+    hint: 'Dictation may send audio to a cloud speech service. Review before sending.',
+    reviewPill: 'Review before sending',
+    statusReading: 'Reading your question…',
+    statusListening: 'Listening…',
+    statusTranscribing: 'Transcribing…',
+    checkNames: 'Check crop names, numbers and units before sending.',
+    // Modal
+    modalTitle: 'Start a new season?',
+    modalBody: 'This clears the current crop details and keeps your field area.',
+    modalStart: 'Start',
+    modalCancel: 'Cancel',
+    // Bot fallbacks
+    fallbackDelay: 'Delay spraying during this window. The field forecast shows a risk of wash-off or spray drift.',
+    fallbackUnavailable: 'The weather could not be verified. Check field conditions before making a spray decision.',
+    fallbackReview: 'The forecast alone cannot confirm a treatment.',
+    fallbackEnd: 'Ask an Agricultural Instructor to review the crop before choosing a treatment.',
+    playAudio: 'Play audio',
+    stopAudio: 'Stop audio',
+    speakBtn: 'Speak your question',
+    stopRec: 'Stop recording',
+    playReply: 'Play reply',
+    shareBtn: 'Share instructor summary',
+  },
+  'ta-LK': {
+    obHeadline: 'எப்போது தெளிக்க, வடிக்க, காத்திருக்க என்று தெரிந்துகொள்ளுங்கள்.',
+    obB1: 'உங்கள் வயலுக்கான நேரலை மழை மற்றும் காற்று',
+    obB2: 'சிங்களம், தமிழ், ஆங்கிலத்தில் ஆலோசனை',
+    obB3: 'இலை படத்தை பேசி அல்லது அனுப்பி கேளுங்கள்',
+    obStep: 'படி 1 இல் 2',
+    obLangTitle: 'Select your language / භාෂාව / மொழி',
+    obFieldTitle: 'உங்கள் நெல் வயல் மாவட்டத்தை தேர்ந்தெடுக்கவும்',
+    obAreaPlaceholder: '— மாவட்டத்தை தேர்ந்தெடுக்கவும் —',
+    obConfirmLabel: 'என் நெல் வயலை உறுதிப்படுத்து',
+    obNote: 'உள்ளூர் மழை மற்றும் வானிலை முன்னறிவிப்புக்காக மட்டுமே.',
+    obStatus_loading: 'மாவட்டங்களை ஏற்றுகிறது…',
+    obStatus_error: 'மாவட்டங்களை ஏற்ற முடியவில்லை. புதுப்பிக்கவும்.',
+    obStatus_pick: 'முதலில் மாவட்டத்தை தேர்ந்தெடுக்கவும்.',
+    obStatus_saving: 'சேமிக்கிறது…',
+    newSeasonLabel: 'புதிய போகம்',
+    sidebarTitle: 'என் பண்ணை சுயவிவரம்',
+    sidebarSub: 'உரையாடலின்போது புதுப்பிக்கப்படுகிறது.',
+    pflLocation: 'வயல் இடம்',
+    pflSeason: 'பருவம்',
+    pflVariety: 'நெல் வகை',
+    pflCropday: 'நடவு தேதி / வயது',
+    pflWater: 'நீர் ஆதாரம்',
+    pflLastfert: 'கடைசி உரம்',
+    pvalHint: 'அரட்டையில் குறிப்பிட்டு அமைக்கவும்',
+    wxLoading: 'வானிலை ஏற்றுகிறது…',
+    wxAsk: 'ஏற்ற கேள்வி கேளுங்கள்',
+    chipSeason: (s) => s,
+    chipDay: (d) => `${d} நாள்`,
+    inputPlaceholder: 'தெளிப்பு, வடிகால் அல்லது உரம் பற்றி கேளுங்கள்…',
+    windowLabel: 'அடுத்த 12 மணி நேரம் தொடங்கும்',
+    windowNow: 'இந்த மணி நேரம்',
+    windowTomorrow: 'நாளை காலை 6 மணி',
+    voiceChatLabel: 'பதில்களை வாசிக்கவும்',
+    sendLabel: 'அனுப்பு',
+    hint: 'குரல் பதிவு மேகச் சேவைக்கு அனுப்பப்படலாம். அனுப்பும் முன் சரிபாருங்கள்.',
+    reviewPill: 'அனுப்பும் முன் மதிப்பாய்வு செய்யவும்',
+    statusReading: 'உங்கள் கேள்வியை வாசிக்கிறோம்…',
+    statusListening: 'கேட்கிறோம்…',
+    statusTranscribing: 'எழுதுகிறோம்…',
+    checkNames: 'அனுப்பும் முன் பயிர் பெயர்கள், எண்கள் சரிபாருங்கள்.',
+    modalTitle: 'புதிய போகத்தைத் தொடங்கவா?',
+    modalBody: 'வயலின் இடம் சேமிக்கப்படும். தற்போதைய பயிர் விவரங்கள் மீட்டமைக்கப்படும்.',
+    modalStart: 'தொடங்கு',
+    modalCancel: 'ரத்து',
+    fallbackDelay: 'இந்த நேரத்தில் தெளிப்பதை ஒத்திவைக்கவும். மழை அல்லது காற்றால் மருந்து வீணாகலாம்.',
+    fallbackUnavailable: 'வானிலைத் தகவலை உறுதிப்படுத்த முடியவில்லை. தெளிப்பதற்கு முன் வயல் நிலையைச் சரிபார்க்கவும்.',
+    fallbackReview: 'வானிலைத் தகவலை மட்டும் வைத்து சிகிச்சையைத் தேர்வு செய்ய முடியாது.',
+    fallbackEnd: 'சிகிச்சையைத் தேர்வு செய்வதற்கு முன் விவசாயப் போதனாசிரியரிடம் பயிரைக் காட்டவும்.',
+    playAudio: 'ஒலி இயக்கு',
+    stopAudio: 'ஒலியை நிறுத்து',
+    speakBtn: 'கேள்வியைப் பேசுங்கள்',
+    stopRec: 'பதிவை நிறுத்து',
+    playReply: 'பதிலைக் கேட்க',
+    shareBtn: 'போதனாசிரியர் சுருக்கத்தை பகிர்',
+  },
+  'si-LK': {
+    obHeadline: 'ඉසිය යුත්තේ, ජලය ඉවතලිය යුත්තේ, රැඳිය යුත්තේ කවදාද යන්න දැන ගන්න.',
+    obB1: 'ඔබේ කුඹුරේ සෘජු වර්ෂාව හා සුළං දත්ත',
+    obB2: 'සිංහල, දමිළ හා ඉංග්‍රීසියෙන් උපදෙස්',
+    obB3: 'කොළ ඡායාරූප යවා හෝ කතා කරමින් අසන්න',
+    obStep: 'පියවර 1 / 2',
+    obLangTitle: 'Select your language / භාෂාව / மொழி',
+    obFieldTitle: 'ඔබේ කුඹුරේ දිස්ත්‍රික්කය තෝරන්න',
+    obAreaPlaceholder: '— දිස්ත්‍රික්කය තෝරන්න —',
+    obConfirmLabel: 'මගේ කුඹුරේ ස්ථානය තහවුරු කරන්න',
+    obNote: 'ස්ථානීය වර්ෂා හා කාලගුණ අනාවැකි සඳහා පමණයි.',
+    obStatus_loading: 'ප්‍රදේශ ලෝඩ් වෙමින්…',
+    obStatus_error: 'ප්‍රදේශ ලෝඩ් කළ නොහැකි විය. නැවත උත්සාහ කරන්න.',
+    obStatus_pick: 'කරුණාකර දිස්ත්‍රික්කය තෝරන්න.',
+    obStatus_saving: 'සේව් කරමින්…',
+    newSeasonLabel: 'නව කන්නය',
+    sidebarTitle: 'මගේ කුඹුර',
+    sidebarSub: 'කතාබහ අතරතුර යාවත්කාලීන වේ.',
+    pflLocation: 'කුඹුරේ ස්ථානය',
+    pflSeason: 'කන්නය',
+    pflVariety: 'වී වර්ගය',
+    pflCropday: 'සිටුවූ දිනය / වයස',
+    pflWater: 'ජල මූලාශ්‍රය',
+    pflLastfert: 'අවසන් පොහොර',
+    pvalHint: 'කතාබහේදී සඳහන් කරන්න',
+    wxLoading: 'කාලගුණ ලෝඩ් වෙමින්…',
+    wxAsk: 'ලෝඩ් කිරීමට ප්‍රශ්නයක් අසන්න',
+    chipSeason: (s) => s,
+    chipDay: (d) => `${d} දිනය`,
+    inputPlaceholder: 'ඉසීම, ජලය ඉවතලීම හෝ පොහොර ගැන අසන්න…',
+    windowLabel: 'ඉදිරි පැය 12 ඇරඹෙන',
+    windowNow: 'මෙම පැය',
+    windowTomorrow: 'හෙට පෙ.ව. 6',
+    voiceChatLabel: 'පිළිතුරු කියවන්න',
+    sendLabel: 'යවන්න',
+    hint: 'හඬ පටිගත කිරීම වලාකුළු සේවාවකට යැවිය හැක. යැවීමට පෙර දෙස බලන්න.',
+    reviewPill: 'යැවීමට පෙර සමාලෝචනය කරන්න',
+    statusReading: 'ඔබේ ප්‍රශ්නය කියවනවා…',
+    statusListening: 'සවන් දෙමින්…',
+    statusTranscribing: 'ලේඛනගත කරමින්…',
+    checkNames: 'යැවීමට පෙර බෝග නාම, සංඛ්‍යා පරීක්ෂා කරන්න.',
+    modalTitle: 'නව කන්නයක් අරඹන්නද?',
+    modalBody: 'කුඹුරේ ප්‍රදේශය තබා වත්මන් වගා විස්තර හිස් කරයි.',
+    modalStart: 'අරඹන්න',
+    modalCancel: 'අවලංගු',
+    fallbackDelay: 'මෙම කාලය තුළ ඉසීම කල් දමන්න. වර්ෂාවෙන් සේදී යාමට ඉඩ ඇත.',
+    fallbackUnavailable: 'කාලගුණය තහවුරු කරගත නොහැකි විය. ඉසීමට පෙර කුඹුරේ තත්ත්වය පරීක්ෂා කරන්න.',
+    fallbackReview: 'කාලගුණ අනාවැකියෙන් පමණක් ප්‍රතිකාරයක් තීරණය කළ නොහැක.',
+    fallbackEnd: 'ප්‍රතිකාරයක් තෝරා ගැනීමට පෙර කෘෂිකර්ම උපදේශකවරයාට වගාව පෙන්වන්න.',
+    playAudio: 'ශ්‍රව්‍ය ධාවනය කරන්න',
+    stopAudio: 'ශ්‍රව්‍ය නවත්වන්න',
+    speakBtn: 'ප්‍රශ්නය කියන්න',
+    stopRec: 'පටිගත කිරීම නවත්වන්න',
+    playReply: 'පිළිතුර අසන්න',
+    shareBtn: 'උපදේශකවරයා සාරාංශය බෙදා ගන්න',
+  }
+};
+
+/* ══════════════════════════════════════════════════════
+   STATE
+════════════════════════════════════════════════════════*/
+const state = {
+  lang: localStorage.getItem('pg_lang') || 'en-LK',
+  farm: null,       // last /api/farm response
+  photo: '',
+  recorder: null,
+  recognition: null,
+  playbackVersion: 0,
+  playing: null,
+  retryId: null,
+  retrySignature: null,
+};
+
+/* ══════════════════════════════════════════════════════
+   HELPERS
+════════════════════════════════════════════════════════*/
+const $ = id => document.getElementById(id);
+const t = key => (COPY[state.lang] || COPY['en-LK'])[key] ?? '';
+
+function setStatus(id, msg, isError = false) {
+  const el = $(id);
+  if (!el) return;
+  el.textContent = msg;
+  el.style.color = isError ? 'var(--coral)' : 'var(--muted)';
+}
+
+async function api(path, body) {
+  const opts = body
+    ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }
+    : {};
+  const r = await fetch('/api/' + path, opts);
+  if (!r.ok) {
+    const d = await r.json().catch(() => ({}));
+    throw new Error(typeof d.detail === 'string' ? d.detail : 'Request failed.');
+  }
+  return r.json();
+}
+
+function fontClass(lang) {
+  if (lang === 'ta-LK') return 'font-ta';
+  if (lang === 'si-LK') return 'font-si';
+  return '';
+}
+
+function applyLangFont(el, lang) {
+  el.classList.remove('font-ta', 'font-si');
+  const fc = fontClass(lang);
+  if (fc) el.classList.add(fc);
+}
+
+/* ══════════════════════════════════════════════════════
+   LANGUAGE SWITCHING
+   Rewrites every UI string without touching backend data
+════════════════════════════════════════════════════════*/
+function applyLang(lang) {
+  state.lang = lang;
+  localStorage.setItem('pg_lang', lang);
+  document.documentElement.lang = lang;
+
+  // Apply body font class
+  applyLangFont(document.body, lang);
+
+  // Sync all language switcher buttons
+  document.querySelectorAll('[data-lv]').forEach(btn => {
+    const active = btn.dataset.lv === lang;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+
+  // Onboarding strings
+  const mapping = {
+    'ob-headline': 'obHeadline',
+    'ob-b1': 'obB1', 'ob-b2': 'obB2', 'ob-b3': 'obB3',
+    'ob-step': 'obStep',
+    'ob-lang-title': 'obLangTitle',
+    'ob-field-title': 'obFieldTitle',
+    'ob-area-placeholder': 'obAreaPlaceholder',
+    'ob-confirm-label': 'obConfirmLabel',
+    'ob-note-text': 'obNote',
+    'new-season-label': 'newSeasonLabel',
+    'sidebar-title': 'sidebarTitle',
+    'sidebar-sub': 'sidebarSub',
+    'pfl-location': 'pflLocation',
+    'pfl-season': 'pflSeason',
+    'pfl-variety': 'pflVariety',
+    'pfl-cropday': 'pflCropday',
+    'pfl-water': 'pflWater',
+    'pfl-lastfert': 'pflLastfert',
+    'wx-cond': 'wxLoading',
+    'wx-loc': 'wxAsk',
+    'window-label': 'windowLabel',
+    'window-now': 'windowNow',
+    'window-tomorrow': 'windowTomorrow',
+    'voice-chat-label': 'voiceChatLabel',
+    'composer-hint': 'hint',
+    'review-pill-text': 'reviewPill',
+    'season-modal-title': 'modalTitle',
+    'season-modal-body': 'modalBody',
+    'season-start-label': 'modalStart',
+    'season-cancel-label': 'modalCancel',
+  };
+  for (const [id, key] of Object.entries(mapping)) {
+    const el = $(id);
+    if (el && COPY[lang]?.[key]) el.textContent = COPY[lang][key];
+  }
+
+  // Textarea placeholder
+  const inp = $('chat-input');
+  if (inp) {
+    inp.placeholder = t('inputPlaceholder');
+    applyLangFont(inp, lang);
+  }
+
+  // "New season" coral fill in Tamil only
+  const nsBtn = $('new-season-btn');
+  if (nsBtn) {
+    nsBtn.classList.toggle('coral-filled', lang === 'ta-LK');
+  }
+
+  // Re-render profile sidebar with current farm data
+  if (state.farm) {
+    renderProfile(state.farm);
+    renderChips(state.farm);
+  }
+
+  // Re-render farm bar (season reset widget)
+  if (state.farm) {
+    renderFarmBar(state.farm);
+  }
+}
+
+/* ══════════════════════════════════════════════════════
+   PROFILE SIDEBAR — rendered from live /api/farm data
+════════════════════════════════════════════════════════*/
+function getOverrides() {
+  try { return JSON.parse(localStorage.getItem('pg_profile_overrides') || '{}'); }
+  catch { return {}; }
+}
+
+function renderProfile(farm) {
+  const p = { ...getOverrides(), ...(farm.profile || {}) };
+  const lang = state.lang;
+
+  // Location
+  const locEl = $('pv-location');
+  locEl.textContent = farm.area || '—';
+  locEl.className = farm.area ? 'pval verified' : 'pval pval-hint';
+
+  // Season
+  const pvSeason = $('pv-season');
+  if (p.season_name) {
+    pvSeason.textContent = p.season_name === 'Maha'
+      ? (lang === 'ta-LK' ? 'மகா' : lang === 'si-LK' ? 'මහ' : 'Maha')
+      : (lang === 'ta-LK' ? 'யாழ்' : lang === 'si-LK' ? 'යල' : 'Yala');
+    pvSeason.className = 'pval';
+  } else {
+    pvSeason.textContent = t('pvalHint');
+    pvSeason.className = 'pval pval-hint';
+  }
+
+  // Variety / duration
+  const pvVar = $('pv-variety');
+  if (p.duration_months) {
+    pvVar.textContent = p.duration_months + (lang === 'ta-LK' ? ' மாத வகை' : lang === 'si-LK' ? ' මාස' : ' month variety');
+    pvVar.className = 'pval';
+  } else if (p.variety_name) {
+    pvVar.textContent = p.variety_name;
+    pvVar.className = 'pval';
+  } else {
+    pvVar.textContent = t('pvalHint');
+    pvVar.className = 'pval pval-hint';
+  }
+
+  // Crop day
+  const pvDay = $('pv-cropday');
+  const cropBar = $('crop-bar');
+  const cropFill = $('crop-bar-fill');
+  if (p.crop_day) {
+    const stageLabel = cropStageLabel(p.crop_day, lang);
+    pvDay.textContent = t('chipDay')(p.crop_day) + ' — ' + stageLabel;
+    pvDay.className = 'pval pval-day';
+    if (p.duration_months) {
+      const total = Math.round(parseFloat(p.duration_months) * 30);
+      const pct = Math.min(100, Math.round(p.crop_day / total * 100));
+      cropFill.style.width = pct + '%';
+      cropBar.setAttribute('aria-valuenow', pct);
+      cropBar.hidden = false;
+    }
+  } else {
+    pvDay.textContent = t('pvalHint');
+    pvDay.className = 'pval pval-hint';
+    cropBar.hidden = true;
+  }
+
+  // Water
+  const pvWater = $('pv-water');
+  if (p.water) {
+    pvWater.textContent = lang === 'ta-LK'
+      ? (p.water === 'irrigated' ? 'பாசன நீர்' : 'மழை நீர்')
+      : lang === 'si-LK'
+        ? (p.water === 'irrigated' ? 'ජලාශය' : 'වර්ෂා ජලය')
+        : (p.water.charAt(0).toUpperCase() + p.water.slice(1));
+    pvWater.className = 'pval';
+  } else {
+    pvWater.textContent = t('pvalHint');
+    pvWater.className = 'pval pval-hint';
+  }
+
+  // Last fertilizer — derived from turns or manual edit
+  const pvFert = $('pv-lastfert');
+  const lastFert = p.last_fertilizer || extractLastFert(farm.turns || []);
+  if (lastFert) {
+    pvFert.textContent = lastFert;
+    pvFert.className = 'pval';
+  } else {
+    pvFert.textContent = t('pvalHint');
+    pvFert.className = 'pval pval-hint';
+  }
+
+  // Profile field labels (re-translate)
+  const pfls = { 'pfl-location': 'pflLocation', 'pfl-season': 'pflSeason', 'pfl-variety': 'pflVariety',
+                  'pfl-cropday': 'pflCropday', 'pfl-water': 'pflWater', 'pfl-lastfert': 'pflLastfert' };
+  for (const [id, key] of Object.entries(pfls)) {
+    const el = $(id);
+    if (el) {
+      // Keep the icon, replace text node only
+      const svg = el.querySelector('svg');
+      el.textContent = t(key);
+      if (svg) el.prepend(svg);
+    }
+  }
+}
+
+function cropStageLabel(day, lang) {
+  if (day <= 21) return lang === 'ta-LK' ? 'நாற்று' : lang === 'si-LK' ? 'බිහිකිරීම' : 'Seedling';
+  if (day <= 55) return lang === 'ta-LK' ? 'தூர் கட்டும்' : lang === 'si-LK' ? 'කනිස්සා' : 'Tillering';
+  if (day <= 80) return lang === 'ta-LK' ? 'பூக்கும்' : lang === 'si-LK' ? 'මලකිරීම' : 'Flowering';
+  return lang === 'ta-LK' ? 'அறுவடை' : lang === 'si-LK' ? 'අස්වනු' : 'Harvest';
+}
+
+function extractLastFert(turns) {
+  for (let i = turns.length - 1; i >= 0; i--) {
+    const q = (turns[i].question || '').toLowerCase();
+    const m = q.match(/(\w+)\s*(fertilizer|urea|dap|mop|npk|pottassium|phosph)/i)
+           || q.match(/(urea|dap|mop|npk|pottassium)/i);
+    if (m) return m[0];
+  }
+  return null;
+}
+
+/* ══════════════════════════════════════════════════════
+   CONTEXT CHIPS (above chat)
+════════════════════════════════════════════════════════*/
+function renderChips(farm) {
+  const row = $('chip-row');
+  if (!row) return;
+  const p = { ...getOverrides(), ...(farm.profile || {}) };
+  const lang = state.lang;
+  const chips = [];
+
+  if (farm.area) chips.push({ text: farm.area, cls: 'chip-mint', icon: true });
+  if (p.duration_months) chips.push({ text: p.duration_months + (lang === 'ta-LK' ? ' மாத நெல்' : lang === 'si-LK' ? ' මාස' : ' month paddy'), cls: 'chip-sun' });
+  if (p.crop_day) chips.push({ text: t('chipDay')(p.crop_day), cls: 'chip-gold' });
+  if (p.season_name) chips.push({ text: t('chipSeason')(p.season_name === 'Maha' ? (lang === 'ta-LK' ? 'மகா பருவம்' : lang === 'si-LK' ? 'මහ කන්නය' : 'Maha season') : (lang === 'ta-LK' ? 'யாழ் பருவம்' : lang === 'si-LK' ? 'යල කන්නය' : 'Yala season')), cls: 'chip-sage' });
+
+  row.innerHTML = chips.map(c => `
+    <span class="ctx-chip ${c.cls}" role="listitem">
+      ${c.icon ? `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>` : ''}
+      ${c.text}
+    </span>`).join('');
+}
+
+/* ══════════════════════════════════════════════════════
+   WEATHER STRIP (from last turn's weather object)
+════════════════════════════════════════════════════════*/
+function renderWeather(farm) {
+  const lastTurn = (farm.turns || []).at(-1);
+  const w = lastTurn?.weather;
+  const ldot = $('live-dot');
+  if (!w || !farm.area) {
+    $('wx-cond').textContent = t('wxLoading');
+    $('wx-loc').textContent = t('wxAsk');
+    if (ldot) ldot.hidden = true;
+    return;
+  }
+  const good = !w.wash_off && !w.drift && !w.humid;
+  const lang = state.lang;
+  const condText = good
+    ? (lang === 'ta-LK' ? 'சாதகமான நிலைமைகள்' : lang === 'si-LK' ? 'හිතකර තත්ත්ව' : 'Conditions look suitable')
+    : (lang === 'ta-LK' ? 'தெளிப்பதற்கு முன் சரிபாருங்கள்' : lang === 'si-LK' ? 'ඉසීමට පෙර පරීක්ෂා කරන්න' : 'Check before spraying');
+  $('wx-cond').textContent = condText + ' · ' + w.rain_mm + ' mm · ' + w.wind_kmh + ' km/h';
+  $('wx-loc').textContent = farm.area + (lang === 'ta-LK' ? ' · நேரலை' : lang === 'si-LK' ? ' · සජීව' : ' · Live');
+  if (ldot) ldot.hidden = false;
+}
+
+/* ══════════════════════════════════════════════════════
+   CONVERSATION HISTORY
+════════════════════════════════════════════════════════*/
+const AVATAR_SVG = `<svg width="40" height="40" viewBox="0 0 56 56" fill="none"><rect width="56" height="56" rx="15" fill="#0E3B2B"/><line x1="18" y1="42" x2="38" y2="14" stroke="#F5DEA3" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="21" cy="37" rx="5" ry="2.5" fill="#F5DEA3" transform="rotate(-40 21 37)"/><ellipse cx="24" cy="31" rx="5" ry="2.5" fill="#F5DEA3" transform="rotate(-40 24 31)"/><ellipse cx="27" cy="25" rx="5" ry="2.5" fill="#F5DEA3" transform="rotate(-40 27 25)"/><ellipse cx="30" cy="19" rx="5" ry="2.5" fill="#F5DEA3" transform="rotate(-40 30 19)"/><ellipse cx="29" cy="37" rx="5" ry="2.5" fill="#8FD3A8" transform="rotate(40 29 37)"/><ellipse cx="32" cy="31" rx="5" ry="2.5" fill="#8FD3A8" transform="rotate(40 32 31)"/><ellipse cx="35" cy="25" rx="5" ry="2.5" fill="#8FD3A8" transform="rotate(40 35 25)"/><ellipse cx="38" cy="19" rx="5" ry="2.5" fill="#8FD3A8" transform="rotate(40 38 19)"/></svg>`;
+
+function renderHistory(farm) {
+  const msgsEl = $('chat-msgs');
+  msgsEl.innerHTML = '';
+  const fallbacks = {
+    delay: t('fallbackDelay'), unavailable: t('fallbackUnavailable'),
+    review: t('fallbackReview'), end: t('fallbackEnd'),
+  };
+
+  for (const turn of (farm.turns || [])) {
+    const answer = turn.answer || (fallbacks[turn.outcome] ?? '') + ' ' + fallbacks.end;
+    const turnLang = turn.language || state.lang;
+    const fc = fontClass(turnLang);
+
+    // User bubble
+    const userRow = document.createElement('div');
+    userRow.className = 'msg-row user-row';
+    userRow.innerHTML = `
+      <div class="user-bubble">
+        <div class="user-inner ${fc}">
+          ${turn.vision?.thumb
+            ? `<img src="data:image/jpeg;base64,${turn.vision.thumb}" class="bubble-thumb" alt="Attached photo" width="72" height="72">`
+            : ''}
+          <p class="bubble-text">${escapeHtml(turn.question)}</p>
+        </div>
+      </div>`;
+
+    // Bot reply
+    const botRow = document.createElement('div');
+    botRow.className = 'msg-row bot-row';
+
+    // Weather info line
+    let wxLine = '';
+    if (turn.weather) {
+      const w = turn.weather;
+      wxLine = `<p class="wx-line">${escapeHtml(turn.area)} · ${w.start.slice(0,16).replace('T',' ')} · ${w.rain_mm}mm · ${w.probability}% · ${w.wind_kmh}km/h</p>`;
+    }
+
+    // References
+    let refs = '';
+    if (turn.references?.length) {
+      refs = `<ul class="ref-list">${turn.references.map(r => `<li>${escapeHtml(r.title)} · ${escapeHtml(r.section)}</li>`).join('')}</ul>`;
+    }
+
+    // Audio + share buttons (bound directly in JS so long/multilingual text never breaks)
+    const audioRow = document.createElement('div');
+    audioRow.className = 'audio-row';
+    audioRow.setAttribute('role', 'group');
+
+    const playBtn = document.createElement('button');
+    playBtn.type = 'button';
+    playBtn.className = 'btn-play';
+    playBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg> ${t('playAudio')}`;
+    playBtn.onclick = () => PG.speakTurn(turn.id, answer, turnLang);
+    audioRow.appendChild(playBtn);
+
+    const stopBtn = document.createElement('button');
+    stopBtn.type = 'button';
+    stopBtn.className = 'btn-stop-audio';
+    stopBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/></svg> ${t('stopAudio')}`;
+    stopBtn.onclick = () => PG.stopAudio();
+    audioRow.appendChild(stopBtn);
+
+    if (turn.decision === 'ESCALATE_HUMAN') {
+      const shareBtn = document.createElement('button');
+      shareBtn.type = 'button';
+      shareBtn.className = 'turn-btn share-btn';
+      shareBtn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> ${t('shareBtn')}`;
+      shareBtn.onclick = () => PG.shareTurn(turn.id, turn.question, answer);
+      audioRow.appendChild(shareBtn);
+    }
+
+    const botAvatar = document.createElement('div');
+    botAvatar.className = 'bot-avatar';
+    botAvatar.innerHTML = AVATAR_SVG;
+
+    const botCard = document.createElement('div');
+    botCard.className = `bot-card ${fc}`;
+    botCard.appendChild(audioRow);
+
+    const botTextEl = document.createElement('p');
+    botTextEl.className = 'bot-text';
+    botTextEl.textContent = answer;
+    botCard.appendChild(botTextEl);
+
+    if (wxLine) botCard.insertAdjacentHTML('beforeend', wxLine);
+    if (refs) botCard.insertAdjacentHTML('beforeend', refs);
+
+    botRow.appendChild(botAvatar);
+    botRow.appendChild(botCard);
+
+    msgsEl.appendChild(userRow);
+    msgsEl.appendChild(botRow);
+  }
+
+  scrollBottom();
+}
+
+function appendUserBubble(text, photoSrc) {
+  const msgsEl = $('chat-msgs');
+  const fc = fontClass(state.lang);
+  const row = document.createElement('div');
+  row.className = 'msg-row user-row';
+  row.innerHTML = `
+    <div class="user-bubble">
+      <div class="user-inner ${fc}">
+        ${photoSrc ? `<img src="${photoSrc}" class="bubble-thumb" alt="Attached photo" width="72" height="72">` : ''}
+        <p class="bubble-text">${escapeHtml(text)}</p>
+      </div>
+    </div>`;
+  msgsEl.appendChild(row);
+  scrollBottom();
+}
+
+function appendTyping() {
+  const msgsEl = $('chat-msgs');
+  const row = document.createElement('div');
+  row.className = 'msg-row bot-row typing-row';
+  row.id = 'typing-indicator';
+  row.innerHTML = `
+    <div class="bot-avatar">${AVATAR_SVG}</div>
+    <div class="bot-card">
+      <div class="typing-dots" role="status" aria-label="PaddyGuard is thinking">
+        <span></span><span></span><span></span>
+      </div>
+    </div>`;
+  msgsEl.appendChild(row);
+  scrollBottom();
+  return row;
+}
+
+function removeTyping() {
+  $('typing-indicator')?.remove();
+}
+
+function scrollBottom() {
+  const m = $('chat-main');
+  if (m) m.scrollTop = m.scrollHeight;
+}
+
+/* ══════════════════════════════════════════════════════
+   FARM BAR (season reset widget — React component)
+════════════════════════════════════════════════════════*/
+function renderFarmBar(farm) {
+  renderFarm({
+    farm,
+    language: state.lang,
+    onReset: async (seasonName) => {
+      await api('season', { season: farm.season, confirmed: true, season_name: seasonName });
+      await refresh();
+    }
+  });
+}
+
+/* ══════════════════════════════════════════════════════
+   REFRESH — load /api/farm and re-render everything
+════════════════════════════════════════════════════════*/
+async function refresh() {
+  const farm = await api('farm');
+  state.farm = farm;
+  renderProfile(farm);
+  renderChips(farm);
+  renderWeather(farm);
+  renderHistory(farm);
+  renderFarmBar(farm);
+  updateSendBtn();
+}
+
+/* ══════════════════════════════════════════════════════
+   ONBOARDING FLOW
+════════════════════════════════════════════════════════*/
+const FALLBACK_AREAS = [
+  'Ampara','Anuradhapura','Badulla','Batticaloa','Colombo','Galle','Gampaha',
+  'Hambantota','Jaffna','Kalutara','Kandy','Kegalle','Kilinochchi','Kurunegala',
+  'Mannar','Matale','Matara','Monaragala','Mullaitivu','Nuwara Eliya',
+  'Polonnaruwa','Puttalam','Ratnapura','Trincomalee','Vavuniya'
+];
+
+function populateAreas(areas, selected) {
+  const sel = $('ob-area-sel');
+  sel.innerHTML = `<option value="">${t('obAreaPlaceholder')}</option>`;
+  for (const area of [...areas].sort()) {
+    const opt = document.createElement('option');
+    opt.value = area;
+    opt.textContent = area;
+    if (area === selected) opt.selected = true;
+    sel.appendChild(opt);
+  }
+}
+
+async function initOnboarding() {
+  setStatus('ob-status', t('obStatus_loading'));
+  try {
+    const farm = await api('farm');
+    state.farm = farm;
+    populateAreas(farm.areas || FALLBACK_AREAS, farm.area);
+
+    // If field already confirmed, go straight to chat
+    if (farm.area) {
+      showChat(farm);
+      return;
+    }
+    setStatus('ob-status', '');
+  } catch (e) {
+    populateAreas(FALLBACK_AREAS, '');
+    setStatus('ob-status', t('obStatus_error') + ' (Run server at http://127.0.0.1:8000)', true);
+  }
+}
+
+function showOnboarding() {
+  $('pg-onboarding').hidden = false;
+  $('pg-chat').hidden = true;
+}
+
+function showChat(farm) {
+  state.farm = farm;
+  $('pg-onboarding').hidden = true;
+  $('pg-chat').hidden = false;
+  renderProfile(farm);
+  renderChips(farm);
+  renderWeather(farm);
+  renderHistory(farm);
+  renderFarmBar(farm);
+  updateSendBtn();
+}
+
+async function confirmField() {
+  const area = $('ob-area-sel').value;
+  if (!area) { setStatus('ob-status', t('obStatus_pick'), true); return; }
+  setStatus('ob-status', t('obStatus_saving'));
+  const btn = $('ob-confirm-btn');
+  btn.disabled = true;
+  try {
+    await api('field', { area });
+    const farm = await api('farm');
+    state.farm = farm;
+    showChat(farm);
+  } catch (e) {
+    setStatus('ob-status', e.message, true);
+    btn.disabled = false;
+  }
+}
+
+/* ══════════════════════════════════════════════════════
+   CHAT SEND
+════════════════════════════════════════════════════════*/
+function updateSendBtn() {
+  const btn = $('send-btn');
+  if (!btn) return;
+  const hasText = ($('chat-input')?.value || '').trim().length > 0 || state.photo;
+  const hasField = !!state.farm?.area;
+  btn.disabled = !(hasText && hasField);
+}
+
+function detectTextLanguage(text) {
+  if (/[\u0B80-\u0BFF]/.test(text)) return 'ta-LK'; // Tamil script
+  if (/[\u0D80-\u0DFF]/.test(text)) return 'si-LK'; // Sinhala script
+  return state.lang;
+}
+
+async function sendChat(e) {
+  e.preventDefault();
+  if (!state.farm?.area) return;
+
+  const text = ($('chat-input')?.value || '').trim();
+  if (!text && !state.photo) return;
+
+  // Detect spoken/typed script so backend replies in the user's language
+  const msgLang = detectTextLanguage(text);
+  if (msgLang !== state.lang) {
+    applyLang(msgLang);
+  }
+
+  const photoSrc = state.photo ? 'data:image/jpeg;base64,' + state.photo : '';
+
+  // Optimistic UI
+  appendUserBubble(text || 'Inspect this crop photo', photoSrc);
+  const inp = $('chat-input');
+  if (inp) inp.value = '';
+  const photoData = state.photo;
+  PG.clearPhoto();
+  updateSendBtn();
+
+  const typingEl = appendTyping();
+  setStatus('chat-status', t('statusReading'));
+
+  const payload = {
+    text: text || 'Inspect this crop photo',
+    photo: photoData,
+    language: msgLang,
+    window: $('window-sel')?.value || 'now',
+    season: state.farm.season,
+  };
+  const sig = JSON.stringify([state.farm.area, payload]);
+  if (state.retrySignature !== sig) {
+    state.retryId = crypto.randomUUID();
+    state.retrySignature = sig;
+  }
+  const id = state.retryId;
+
+  // Poll progress
+  const poll = setInterval(async () => {
+    try {
+      const prog = await api('progress/' + id);
+      if (prog.events?.length) setStatus('chat-status', prog.events.at(-1));
+    } catch {}
+  }, 900);
+
+  try {
+    const reply = await api('chat', { ...payload, id });
+    state.retrySignature = null;
+    // Backend may update preferred language
+    const replyLang = reply.language || msgLang;
+    if (replyLang && replyLang !== state.lang) {
+      PG.setLang(replyLang);
+    }
+    removeTyping();
+    await refresh();
+    setStatus('chat-status', '');
+    scrollBottom();
+    if ($('voice-chat')?.checked && reply.answer) {
+      await speakTurn(id, reply.answer, replyLang);
+    }
+  } catch (err) {
+    removeTyping();
+    setStatus('chat-status', err.message, true);
+  } finally {
+    clearInterval(poll);
+    updateSendBtn();
+  }
+}
+
+/* ══════════════════════════════════════════════════════
+   PHOTO ATTACH
+════════════════════════════════════════════════════════*/
+async function attachPhoto(input) {
+  const file = input.files?.[0];
+  if (!file) return;
+  PG.clearPhoto();
+  try {
+    const encoded = await compressPhoto(file);
+    state.photo = encoded;
+    const img = $('photo-img');
+    img.src = 'data:image/jpeg;base64,' + encoded;
+    $('photo-preview').hidden = false;
+    updateSendBtn();
+  } catch (err) {
+    setStatus('chat-status', err.message, true);
+  } finally {
+    input.value = '';
+  }
+}
+
+/* ══════════════════════════════════════════════════════
+   AUDIO PLAYBACK
+════════════════════════════════════════════════════════*/
+function stopAudio() {
+  state.playbackVersion++;
+  window.speechSynthesis?.cancel();
+  if (state.playing) { state.playing.pause(); URL.revokeObjectURL(state.playing.src); state.playing = null; }
+}
+
+async function getVoicesAsync() {
+  const synth = window.speechSynthesis;
+  if (!synth) return [];
+  let voices = synth.getVoices();
+  if (voices.length) return voices;
+  await new Promise(resolve => {
+    const done = () => resolve();
+    synth.onvoiceschanged = done;
+    setTimeout(done, 400);
+  });
+  return synth.getVoices();
+}
+
+async function speakTurn(id, text, lang) {
+  stopAudio();
+  const v = ++state.playbackVersion;
+  const targetLang = lang || state.lang;
+  const prefix = targetLang.split('-')[0];
+  const synth = window.speechSynthesis;
+  const voices = await getVoicesAsync();
+  const voice = voices.find(vx => vx.lang.toLowerCase().startsWith(prefix));
+
+  // If browser has a native voice for English, use it directly
+  if (voice && prefix === 'en') {
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.voice = voice;
+    utter.lang = voice.lang;
+    utter.rate = 0.92;
+    synth.speak(utter);
+    return;
+  }
+
+  // Try server cloud TTS (/api/speech/{id}) first for Tamil, Sinhala, or missing local voice
+  let cloudErr = '';
+  if (state.farm?.cloud_speech && id) {
+    setStatus('chat-status', 'Loading audio…');
+    try {
+      const res = await fetch('/api/speech/' + id);
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.detail || 'Cloud audio unavailable.');
+      }
+      const clip = await res.blob();
+      if (v !== state.playbackVersion) return;
+      const url = URL.createObjectURL(clip);
+      state.playing = new Audio(url);
+      state.playing.onended = stopAudio;
+      setStatus('chat-status', '');
+      await state.playing.play();
+      return;
+    } catch (err) {
+      cloudErr = err.message;
+    }
+  }
+
+  // Fallback: browser speechSynthesis with explicit lang (works in Edge/Chrome if OS/online voice exists)
+  if (synth) {
+    const utter = new SpeechSynthesisUtterance(text);
+    if (voice) utter.voice = voice;
+    utter.lang = voice ? voice.lang : targetLang;
+    utter.rate = 0.92;
+    utter.onerror = () => {
+      if (cloudErr) setStatus('chat-status', cloudErr, true);
+    };
+    setStatus('chat-status', cloudErr && !voice ? cloudErr + ' (Using browser speech fallback)' : '', Boolean(cloudErr && !voice));
+    synth.speak(utter);
+  } else if (cloudErr) {
+    setStatus('chat-status', cloudErr, true);
+  }
+}
+
+/* ══════════════════════════════════════════════════════
+   DICTATION / VOICE INPUT
+════════════════════════════════════════════════════════*/
+async function dictate() {
+  const micBtn = $('mic-btn');
+  if (state.recorder?.state === 'recording') { state.recorder.stop(); return; }
+  if (state.recognition) { state.recognition.stop(); return; }
+  stopAudio();
+
+  const done = () => { state.recorder = null; state.recognition = null; micBtn.classList.remove('recording'); };
+  const append = text => {
+    const inp = $('chat-input');
+    if (inp) inp.value = [inp.value, text].filter(Boolean).join(' ');
+    const detected = detectTextLanguage(text);
+    if (detected !== state.lang) applyLang(detected);
+    setStatus('chat-status', t('checkNames'));
+    $('review-pill').hidden = false;
+    updateSendBtn();
+  };
+
+  micBtn.classList.add('recording');
+  setStatus('chat-status', t('statusListening'));
+
+  try {
+    if (state.farm?.cloud_speech) {
+      state.recorder = await recordSpeech(async audio => {
+        setStatus('chat-status', t('statusTranscribing'));
+        try {
+          const r = await api('transcribe', { language: state.lang, audio });
+          append(r.transcript);
+        } finally { done(); }
+      }, err => { done(); setStatus('chat-status', err.message, true); });
+    } else {
+      const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!Speech) throw new Error('No speech support. Configure GEMINI_API_KEY on the server.');
+      const rec = new Speech();
+      rec.lang = state.lang;
+      rec.onresult = ev => append(ev.results[0][0].transcript);
+      rec.onerror = ev => { setStatus('chat-status', 'Speech error: ' + ev.error, true); };
+      rec.onend = done;
+      rec.start();
+      state.recognition = rec;
+    }
+  } catch (err) { done(); setStatus('chat-status', err.message, true); }
+}
+
+/* ══════════════════════════════════════════════════════
+   NEW SEASON MODAL
+════════════════════════════════════════════════════════*/
+function openNewSeason() {
+  document.querySelectorAll('input[name="season-pick"]').forEach(r => r.checked = false);
+  $('season-start-btn').disabled = true;
+  $('season-modal').hidden = false;
+  document.querySelectorAll('input[name="season-pick"]').forEach(r => {
+    r.onchange = () => { $('season-start-btn').disabled = !r.checked || !r.value; };
+  });
+}
+function closeModal() { $('season-modal').hidden = true; }
+async function confirmSeason() {
+  const picked = document.querySelector('input[name="season-pick"]:checked')?.value;
+  if (!picked || !state.farm) return;
+  $('season-start-btn').disabled = true;
+  try {
+    await api('season', { season: state.farm.season, confirmed: true, season_name: picked });
+    closeModal();
+    await refresh();
+  } catch (e) { setStatus('chat-status', e.message, true); $('season-start-btn').disabled = false; }
+}
+
+/* ══════════════════════════════════════════════════════
+   SHARE / ESCALATE
+════════════════════════════════════════════════════════*/
+async function shareTurn(id, question, answer) {
+  const text = [state.farm?.area, question, answer].filter(Boolean).join('\n');
+  try {
+    if (navigator.share) await navigator.share({ title: 'PaddyGuard field case', text });
+    else { await navigator.clipboard.writeText(text); setStatus('chat-status', 'Copied to clipboard.'); }
+  } catch (e) { if (e.name !== 'AbortError') setStatus('chat-status', e.message, true); }
+}
+
+/* ══════════════════════════════════════════════════════
+   UTILS
+════════════════════════════════════════════════════════*/
+function escapeHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function escapeAttr(s) {
+  return String(s).replace(/'/g,'&#39;').replace(/"/g,'&quot;').slice(0, 200);
+}
+
+/* ══════════════════════════════════════════════════════
+   PUBLIC API  (window.PG)
+════════════════════════════════════════════════════════*/
+window.PG = {
+  setLang(lang) {
+    applyLang(lang);
+    // If backend confirmed the same field, re-render everything
+    if (state.farm) {
+      renderProfile(state.farm);
+      renderChips(state.farm);
+      renderWeather(state.farm);
+    }
+  },
+  confirmField,
+  goOnboarding() { showOnboarding(); initOnboarding(); },
+  toggleFieldEdit(field) {
+    const el = $('pe-' + field);
+    if (!el) return;
+    const willShow = el.hidden;
+    document.querySelectorAll('.pfield-edit').forEach(node => { node.hidden = true; });
+    el.hidden = !willShow;
+    if (willShow) el.querySelector('input, select')?.focus();
+  },
+  saveFieldEdit(field) {
+    const val = $('pi-' + field)?.value?.trim();
+    const ov = getOverrides();
+    if (field === 'season' && val) ov.season_name = val;
+    else if (field === 'variety' && val) ov.duration_months = val;
+    else if (field === 'cropday' && val) ov.crop_day = parseInt(val, 10) || undefined;
+    else if (field === 'water' && val) ov.water = val;
+    else if (field === 'lastfert' && val) ov.last_fertilizer = val;
+    localStorage.setItem('pg_profile_overrides', JSON.stringify(ov));
+    const el = $('pe-' + field);
+    if (el) el.hidden = true;
+    if (state.farm) {
+      renderProfile(state.farm);
+      renderChips(state.farm);
+    }
+  },
+  sendChat,
+  attachPhoto,
+  clearPhoto() {
+    state.photo = '';
+    const f = $('photo-file');
+    if (f) f.value = '';
+    $('photo-preview').hidden = true;
+    updateSendBtn();
+  },
+  dictate,
+  stopAudio,
+  speakTurn,
+  openNewSeason,
+  closeModal,
+  confirmSeason,
+  shareTurn,
+  onInputChange() {
+    updateSendBtn();
+    // Auto-resize textarea
+    const inp = $('chat-input');
+    if (inp) { inp.style.height = 'auto'; inp.style.height = Math.min(inp.scrollHeight, 160) + 'px'; }
+    if (!($('chat-input')?.value)) $('review-pill').hidden = true;
+  },
+  onInputKeydown(e) {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('chat-form')?.requestSubmit(); }
+  },
+};
+
+/* ══════════════════════════════════════════════════════
+   BOOT
+════════════════════════════════════════════════════════*/
+(async function boot() {
+  // Apply saved language (before any network call)
+  applyLang(state.lang);
+
+  // Start on onboarding; it redirects to chat if already confirmed
+  await initOnboarding();
+
+  // Service worker
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+})();
+</script>
 </body>
 </html>
