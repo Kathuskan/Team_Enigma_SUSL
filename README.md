@@ -240,6 +240,7 @@ Team_Enigma_SUSL/
 │   └── logs/                # JSONL execution traces
 └── docs/
     ├── Proposal.docx
+    ├── project-demo.mp4     # Project demo video
     ├── workflow.md          # Detailed system workflow
     └── PROJECT_DETAILS.md   # Full project overview & stack
 ```

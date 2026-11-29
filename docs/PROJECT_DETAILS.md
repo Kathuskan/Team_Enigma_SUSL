@@ -26,6 +26,7 @@ Team_Enigma_SUSL/
 ├── .env.example               # Environment variable template
 ├── docs/
 │   ├── Proposal.docx          # Original competition proposal
+│   ├── project-demo.mp4       # Project demo video
 │   ├── workflow.md            # Detailed LangGraph & API workflow specification
 │   └── PROJECT_DETAILS.md     # This document
 └── project/
