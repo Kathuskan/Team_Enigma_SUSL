@@ -68,7 +68,7 @@ Retrieval combines BM25 keyword ranking, local ChromaDB embeddings and multiling
 
 The tests cover routing, revisions, weather thresholds, memory, referrals, multilingual retrieval and the cloud transcription API using controlled inputs. The benchmark compares 30 fixed cases with the same model, evidence and recorded weather or image findings. It requires live Gemini access and consumes quota. It measures the advisory decision; image classifier calibration and recorded native-speaker transcription tests require separate real examples. Human baseline measurements must be collected from knowledgeable reviewers.
 
-See plan.md for the full field-release criteria. Outstanding validation includes agronomist review, field-photo calibration, speech testing on target phones, human comparisons, latency and cost measurements. The PWA uses a React and Tailwind farm summary and season dialog alongside the browser chat modules. To rebuild the bundled frontend assets, run npm ci and npm run build in project/frontend. See [the architecture diagram, walkthrough and roadmap](project/docs/Workflow.md).
+See plan.md for the full field-release criteria. Outstanding validation includes agronomist review, field-photo calibration, speech testing on target phones, human comparisons, latency and cost measurements. The PWA uses a React and Tailwind farm summary and season dialog alongside the browser chat modules. To rebuild the bundled frontend assets, run npm ci and npm run build in project/frontend. See [the detailed workflow](docs/workflow.md), [project details](docs/PROJECT_DETAILS.md), and [the architecture summary](project/docs/Workflow.md).
 
 
 ---
@@ -208,36 +208,40 @@ In any HITL scenario, PaddyGuard MAS withholds chemical dosage advice and genera
 | Technology | Role in PaddyGuard MAS | Selection Justification |
 |---|---|---|
 | **LangGraph (Python)** | Stateful 5-agent orchestration, parallel branching, bounded Critic loops (max 2 retries) | Chosen over free-form conversational frameworks (e.g., AutoGen) for deterministic state routing, lower token cost, and predictable latency |
-| **Gemini 2.5 Flash (Multimodal)** | Core LLM for multilingual reasoning (Sinhala/Tamil/EN), Vision photo analysis, and critique | Native multimodal + strong Sinhala/Tamil support at low latency/cost; abstracted via LangChain for modular model swapping |
+| **Gemini (`GEMINI_MODEL`)** | Core LLM for multilingual reasoning (Sinhala/Tamil/EN), Vision photo analysis, TTS, and critique | Native multimodal + strong Sinhala/Tamil support at low latency/cost via direct REST API (`project/agents/cloud.py`) |
 | **ChromaDB + PyPDF** | Local vector database indexed strictly with Sri Lanka RRDI, DOA, and IRRI manuals | Eliminates cloud vector DB credentials and guarantees 100% reproducible local execution for evaluators |
 | **Open-Meteo API** | Keyless 48-hour hyperlocal rainfall, humidity, and wind forecast telemetry | Reliable, free meteorological API supporting exact Sri Lankan district coordinates with deterministic JSON outputs |
 | **Speech-to-Text & Neural TTS** | Multilingual voice input (with same-language chat preview) and Play Audio replies | Supports Sri Lankan Sinhala (si-LK), Tamil, and English audio so non-typing farmers can interact effortlessly |
 | **FastAPI + SQLite** | Async REST backend (`project/main.py`), persistent Farm Profile memory & JSONL traces | Async concurrency supports parallel agent execution; lightweight SQLite stores structured Farm Profiles with zero external DB setup |
 | **React + Tailwind PWA** | Mobile-first sunlight-readable UI, browser-image-compression, desktop Agent Trace panel | Single codebase delivering an installable smartphone experience plus a live technical trace view for judges |
-| **Pydantic + Tenacity** | Strict inter-agent schemas, API retries, timeouts, and graceful fallback handling | Prevents malformed state handoffs and ensures safe fallback advice if external weather APIs time out |
+| **Pydantic + HTTPX** | Strict inter-agent schemas, API timeouts, and graceful fallback handling | Prevents malformed state handoffs and ensures safe fallback advice if external weather or model APIs time out |
 
 ---
 
 ## 6. Repository Structure
 
 ```
-university-project/
+Team_Enigma_SUSL/
 ├── project/
-│   ├── main.py              # FastAPI + LangGraph entry point
-│   ├── agents/              # Modular agent files
-│   │   ├── orchestrator.py
-│   │   ├── weather.py
-│   │   ├── vision.py
-│   │   ├── agronomy_rag.py
-│   │   └── critic.py
-│   ├── rag/                 # ChromaDB ingestion scripts
-│   ├── eval/                # Benchmarking suite (N=30 scenarios)
-│   ├── frontend/            # React PWA
+│   ├── main.py              # FastAPI + SQLite + LangGraph entry point
+│   ├── agents/              # Multi-agent workflow & tools
+│   │   ├── workflow.py      # 5-node LangGraph graph & safety critic
+│   │   ├── planning.py      # Turn planner & slot extraction
+│   │   ├── memory.py        # Validated seasonal profile updates
+│   │   ├── questions.py     # Multilingual intent & follow-up prompts
+│   │   ├── weather.py       # Open-Meteo 12h forecast & risk rules
+│   │   ├── reply_language.py# Language switch detection
+│   │   └── cloud.py         # Gemini & Groq Whisper REST client
+│   ├── rag/                 # Hybrid BM25 + ChromaDB ingestion & search
+│   ├── eval/                # Tests & 30-case benchmarking suite
+│   ├── frontend/            # PWA + React/Tailwind farm bar
+│   ├── docs/
+│   │   └── Workflow.md
 │   └── logs/                # JSONL execution traces
 └── docs/
     ├── Proposal.docx
-    ├── Workflow.md
-    └── PROJECT_DETAILS.md
+    ├── workflow.md          # Detailed system workflow
+    └── PROJECT_DETAILS.md   # Full project overview & stack
 ```
 
 > **Secret Hygiene:** All API keys are loaded strictly from `.env` (gitignored). Zero committed credentials.
